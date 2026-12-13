@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Geethanvitha Kollipara | Profile Card</title>
+
+  <!-- React 18, Babel (reads JSX in the browser) and Tailwind CSS. No installation needed. -->
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone@7/babel.min.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState } = React;
+
+    // COMPONENT: a reusable block of UI, written as a function.
+    // PROPS: the values in { } are passed IN from outside. The card only reads them.
+    function ProfileCard({ name, role, bio, skills, avatar, links }) {
+      // STATE: data the component remembers and can change.
+      // When state changes, React redraws the card.
+      const [isDark, setIsDark] = useState(false);
+      const [likes, setLikes] = useState(0);
+      const [photoFailed, setPhotoFailed] = useState(false);
+
+      // Initials are shown if there is no photo or the link is broken.
+      const initials = name.split(" ").map((word) => word[0]).join("");
+
+      return (
+        <div className={`min-h-screen flex items-center justify-center p-4 bg-gradient-to-br ${
+          isDark ? "from-slate-900 via-purple-950 to-slate-900" : "from-pink-200 via-purple-200 to-sky-200"
+        }`}>
+          <div className={`relative w-full max-w-sm rounded-3xl border p-8 text-center shadow-2xl backdrop-blur-xl ${
+            isDark ? "bg-white/10 border-white/20 text-white" : "bg-white/40 border-white/60 text-slate-800"
+          }`}>
+            <button
+              onClick={() => setIsDark(!isDark)}
+              className="absolute right-4 top-4 text-2xl"
+              aria-label="Toggle dark mode"
+            >
+              {isDark ? "☀️" : "🌙"}
+            </button>
+
+            {avatar && !photoFailed ? (
+              <img
+                src={avatar}
+                alt={name}
+                onError={() => setPhotoFailed(true)}
+                className="mx-auto h-28 w-28 rounded-full object-cover ring-4 ring-white/70"
+              />
+            ) : (
+              <div className="mx-auto flex h-28 w-28 items-center justify-center rounded-full bg-purple-600 text-3xl font-bold text-white ring-4 ring-white/70">
+                {initials}
+              </div>
+            )}
+
+            <h1 className="mt-4 text-2xl font-bold">{name}</h1>
+            <p className="mt-1 text-sm font-medium opacity-80">{role}</p>
+            <p className="mt-4 text-sm leading-relaxed">{bio}</p>
+
+            {/* map() makes one badge for each skill in the array */}
+            <div className="mt-5 flex flex-wrap justify-center gap-2">
+              {skills.map((skill) => (
+                <span key={skill} className="rounded-full bg-purple-600 px-3 py-1 text-xs font-semibold text-white">
+                  {skill}
+                </span>
+              ))}
+            </div>
+
+            {/* (count) => count + 1 always uses the latest value */}
+            <button
+              onClick={() => setLikes((count) => count + 1)}
+              className="mt-6 rounded-full bg-pink-600 px-6 py-2 font-semibold text-white transition active:scale-95"
+            >
+              ❤️ Like · {likes}
+            </button>
+
+            <div className="mt-6 flex justify-center gap-5 text-sm font-semibold underline">
+              {links.map((link) => (
+                <a key={link.label} href={link.url} target="_blank" rel="noreferrer">
+                  {link.label}
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById("root")).render(
+      <ProfileCard
+        name="Geethanvitha Kollipara"
+        role="B.Tech CSE Student | Web Development Intern at ApnoAI | Aspiring Full-Stack Developer"
+        bio="I'm a third-year Computer Science student who enjoys building full-stack web projects. I'm interested in React, Java and AI."
+        skills={["React", "Java", "Node.js"]}
+        avatar="./myphoto.jpg" 
+        links={[
+          // Replace these three with your own profile links.
+          { label: "GitHub", url: "https://github.com/geethanvithakollipara" },
+          { label: "LinkedIn", url: "https://www.linkedin.com/in/geethanvitha-kollipara-b31635404" },
+        ]}
+      />
+    );
+  </script>
+</body>
+</html>
